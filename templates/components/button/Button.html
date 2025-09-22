@@ -1,0 +1,36 @@
+{% load static %}
+
+{% if typeBtn == 'secondary' %}
+
+<button class="cusSecondaryButton {% if add_class %}{{ add_class }}{% endif %}" type="{{type}}">
+    {% if button_img %}
+    <img src="{% static button_img %}" alt="btn"/>
+    {% endif %}
+    <span>
+
+        {{ button_text|default:'Button' }}
+    </span>
+    {% if link %}
+    <a href="{{ link }}" class="cusLink" target="_blank"></a>
+    {% endif %}
+
+</button>
+
+
+
+{% else %}
+
+<button class="cusPrimaryButton {% if add_class %}{{ add_class }}{% endif %}" type="{{type}}">
+    {% if button_img %}
+    <img src="{% static button_img %}" alt="btn"/>
+    {% endif %}
+    <span>
+
+        {{ button_text|default:'Button' }}
+    </span>
+    {% if link %}
+    <a href="{{ link }}" class="cusLink" target="_blank"></a>
+    {% endif %}
+</button>
+
+{% endif %}

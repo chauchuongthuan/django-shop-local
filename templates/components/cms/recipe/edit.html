@@ -1,0 +1,84 @@
+{% extends 'layouts/default.html' %} {% load static %} {% block content %}
+<div>
+  <ul class="flex space-x-2 rtl:space-x-reverse">
+    <li>
+      <a href="javascript:;" class="text-primary hover:underline">Công thức</a>
+    </li>
+    <li class="before:content-['/'] ltr:before:mr-2 rtl:before:ml-2">
+      <span>Chỉnh sửa</span>
+    </li>
+  </ul>
+
+  <div class="pt-5">
+    <form
+      id="recipeForm"
+      method="post"
+      enctype="multipart/form-data"
+      action="{% url 'recipe_edit'  recipe.pk%}"
+    >
+      {% csrf_token %}
+      <div class="grid gap-5">
+        <div class="lg:col-span-2">
+          <div class="panel">
+            <div class="grid grid-cols-2 gap-4 mb-5">
+              <div>
+                <label for="name">Tên</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  placeholder="Nhập Tên"
+                  class="form-input"
+                  data-validate="required"
+                  value="{{ recipe.name }}"
+                />
+                <span id="nameError" class="text-danger"></span>
+              </div>
+              <div>
+                <label for="slug">Slug</label>
+                <input
+                  id="slug"
+                  name="slug"
+                  type="text"
+                  placeholder="Nhập Slug"
+                  class="form-input"
+                  data-validate="required"
+                  value="{{ recipe.slug }}"
+                />
+                <span id="slugError" class="text-danger"></span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 gap-4 mb-5">
+              <div>
+                <label for="content">Nhập công thức</label>
+                <textarea
+                  id="content"
+                  name="content"
+                  placeholder="Nhập công thức"
+                  class="form-input"
+                >{{ recipe.content }}</textarea>
+                <span id="contentError" class="text-danger"></span>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-end mt-8">
+            <a
+                href="{% url 'recipe_list' %}"
+                class="btn btn-outline-danger ltr:mr-4 rtl:ml-4"
+              >
+                Trở về
+            </a>
+            <button type="submit" class="btn btn-primary">Hoàn tất</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<script type="module">
+  import FormValidator from '{% static "js/tobi-validate-form.js" %}';
+  document.addEventListener("DOMContentLoaded", function () {
+    FormValidator.initialize("recipeForm");
+  });
+</script>
+{% endblock %}

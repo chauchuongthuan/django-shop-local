@@ -1,0 +1,156 @@
+{% extends 'layouts/default.html' %}
+{% load static %}
+
+{% block content %}
+{% include 'components/common/cms/confirm_modal.html' %}
+<script src="{% static 'js/confirm_modal.js' %}"></script>
+<div>
+    <div class="panel flex items-center overflow-x-auto whitespace-nowrap p-3 text-primary ">
+        <div class="flex flex-wrap items-center justify-between w-full">
+            <div>
+                <p class=" text-black dark:text-[#506690] dark:group-hover:text-white-dark uppercase font-bold">Quản lý công thức ({{ recipes.paginator.count }})</p>
+            </div>
+            <div class="flex flex-wrap items-center">
+                    <a type="button" class="btn btn-primary btn-sm m-1 cursor-pointer" href="{% url 'recipe_create' %}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Tạo mới
+                    </a>
+            </div>
+        </div>
+    </div>
+    <div class="panel mt-6">
+        <form method="get" class="mb-5">
+            <div class="mb-5 flex items-center">
+                <input type="text" name="search" id="search" placeholder="Tên" value="{{ search_query }}" class="form-input" />               
+                <button type="submit" class="btn btn-primary ml-2 w-28">Tìm kiếm</button>
+            </div>
+        </form>
+        
+        <div class="table-responsive">
+            <table class="table-striped">
+                <thead>
+                    <tr>
+                        <th>Tên</th>
+                        <th>Ngày tạo</th>
+                        <th>Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for recipe in recipes %}
+                    <tr>
+                        <td>{{ recipe.name }}</td>
+                        <td>{{ recipe.created_at|date:'Y-m-d H:i:s' }}</td>
+                        <td>
+                            <div class="flex gap-4">
+                                <a href="{% url 'recipe_edit' recipe.id %}" class="btn btn-sm btn-outline-warning">
+                                    Sửa
+                                </a>
+                                <button class="btn btn-sm btn-outline-danger"
+                                    data-delete-url="{% url 'recipe_delete' recipe.id %}"
+                                    data-category-name="{{ recipe.name }}"
+                                    onclick="showDeleteConfirmation(this)">
+                                    Xóa
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">No recipes found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if recipes.has_other_pages %}
+        <div class="flex items-center justify-between border-t border-[#e0e6ed] px-4 py-4 dark:border-[#1b2e4b]">
+            <div class="flex items-center gap-3 w-[300px]">
+                <form id="perPageForm" method="get" class="flex items-center">
+                    <select name="per_page" id="per_page" class="form-select w-full" onchange="this.form.submit()">
+                        {% for option in per_page_options %}
+                            <option value="{{ option }}" {% if option == per_page %}selected{% endif %}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                    <input type="hidden" name="search" value="{{ search_query }}">
+                </form>
+                <p>Hiển thị {{ recipes.start_index }} đến {{ recipes.end_index }} trên {{ recipes.paginator.count }}</p>
+            </div>
+            <ul class="inline-flex items-center gap-1">
+                {% if recipes.has_previous %}
+                    <li class="pager">
+                        <a href="?page=1{% if search_query %}&search={{ search_query }}{% endif %}{% if per_page %}&per_page={{ per_page }}{% endif %}" class="flex items-center justify-center rounded bg-white-light p-2 font-semibold text-dark transition hover:text-primary ">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rtl:rotate-180">
+                                <path d="M13 19L7 12L13 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path opacity="0.5" d="M16.9998 19L10.9998 12L16.9998 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="pager">
+                        <a href="?page={{ recipes.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if per_page %}&per_page={{ per_page }}{% endif %}" class="flex items-center justify-center rounded bg-white-light p-2 font-semibold text-dark transition hover:text-primary ">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rtl:rotate-180">
+                                <path d="M15 5L9 12L15 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% for i in recipes.paginator.page_range %}
+                    {% if recipes.number == i %}
+                        <li class="pager">
+                            <a href="#" aria-current="page" class="flex items-center justify-center rounded bg-primary px-3.5 py-2 font-semibold text-white transition dark:bg-primary dark:text-white-light">{{ i }}</a>
+                        </li>
+                    {% elif i > recipes.number|add:'-3' and i < recipes.number|add:'3' %}
+                        <li class="pager">
+                            <a href="?page={{ i }}{% if search_query %}&search={{ search_query }}{% endif %}{% if per_page %}&per_page={{ per_page }}{% endif %}" class="flex items-center justify-center rounded bg-white-light px-3.5 py-2 font-semibold text-dark transition hover:text-primary ">{{ i }}</a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if recipes.has_next %}
+                    <li class="pager">
+                        <a href="?page={{ recipes.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if per_page %}&per_page={{ per_page }}{% endif %}" class="flex items-center justify-center rounded bg-white-light p-2 font-semibold text-dark transition hover:text-primary ">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rtl:rotate-180">
+                                <path d="M9 5L15 12L9 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="pager">
+                        <a href="?page={{ recipes.paginator.num_pages }}{% if search_query %}&search={{ search_query }}{% endif %}{% if per_page %}&per_page={{ per_page }}{% endif %}" class="flex items-center justify-center rounded bg-white-light p-2 font-semibold text-dark transition hover:text-primary ">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rtl:rotate-180">
+                                <path d="M11 19L17 12L11 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path opacity="0.5" d="M6.99976 19L12.9998 12L6.99976 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</div>
+<script>
+    function showDeleteConfirmation(button) {
+        const categoryName = button.getAttribute('data-category-name');
+        const deleteUrl = button.getAttribute('data-delete-url');
+        confirmModal.show({
+            title: 'Xác nhận xóa',
+            content: `Bạn có chắc chắn muốn xóa "${categoryName}" không?`,
+            url: deleteUrl,
+            confirmText: 'Xóa',
+            cancelText: 'Hủy',
+            onSuccess: (data) => {
+                // alert(data.message);
+                window.location.href = data.redirect;
+            },
+            onError: (data) => {
+                alert(data.message || 'Có lỗi xảy ra');
+            }
+        });
+    }
+    </script>
+
+{% endblock %}
