@@ -1,0 +1,1108 @@
+{% extends 'admin/layouts/admin.html' %} {% load static %} {% block content %}
+
+<div class="p-4">
+  <ol class="flex text-gray-500 font-semibold dark:text-white-dark pb-4">
+    <li>
+      <a
+        href="javascript:;"
+        class="hover:text-gray-500/70 dark:hover:text-white-dark/70"
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-4 w-4 shrink-0"
+        >
+          <path
+            opacity="0.5"
+            d="M2 12.2039C2 9.91549 2 8.77128 2.5192 7.82274C3.0384 6.87421 3.98695 6.28551 5.88403 5.10813L7.88403 3.86687C9.88939 2.62229 10.8921 2 12 2C13.1079 2 14.1106 2.62229 16.116 3.86687L18.116 5.10812C20.0131 6.28551 20.9616 6.87421 21.4808 7.82274C22 8.77128 22 9.91549 22 12.2039V13.725C22 17.6258 22 19.5763 20.8284 20.7881C19.6569 22 17.7712 22 14 22H10C6.22876 22 4.34315 22 3.17157 20.7881C2 19.5763 2 17.6258 2 13.725V12.2039Z"
+            stroke="currentColor"
+            stroke-width="1.5"
+          ></path>
+          <path
+            d="M12 15L12 18"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          ></path>
+        </svg>
+      </a>
+    </li>
+    <li class="before:content-['/'] before:px-1.5">
+      <a href="{% url 'page-list' %}">Trang</a>
+    </li>
+    <li class="before:content-['/'] before:px-1.5">
+      <a
+        href="javascript:;"
+        class="text-black dark:text-white-light hover:text-black/70 dark:hover:text-white-light/70"
+        >Chỉnh sửa</a
+      >
+    </li>
+  </ol>
+  <div class="panel">
+    <h5 class="mb-5 text-lg font-semibold dark:text-white-light">
+      Chỉnh sửa trang
+    </h5>
+    <div>
+      <form
+        id="pageForm"
+        method="post"
+        enctype="multipart/form-data"
+        action="{% url 'page-update' page.pk %}"
+        class="space-y-5"
+      >
+        {% csrf_token %}
+        
+        <div class="flex w-full gap-4">
+          <div class="panel w-full p-0">
+            {% csrf_token %}
+            <div class="p-4 text-lg font-semibold dark:border-[#191e3a] text-center">
+              BANNER
+            </div>
+            <!-- BANNER -->
+            <div class="grid grid-cols-2 gap-4 px-4">
+                <div>
+                    <label class="mt-2" for="image_banner_left" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Image Banner Left</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="image_banner_left"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="image_banner_leftPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.image_banner_left_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="image_banner_left"
+                            type="file"
+                            name="image_banner_left"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="mt-2" for="image_banner_right" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Image Banner Right</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="image_banner_right"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="image_banner_rightPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.image_banner_right_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="image_banner_right"
+                            type="file"
+                            name="image_banner_right"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 text-lg font-semibold dark:border-[#191e3a] text-center">
+                BEST DEAL
+            </div>
+            <!-- BEST DEAL -->
+            <div class="grid grid-cols-1 gap-4 px-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="mt-2" for="discount_percent">Discount Percent</label>
+                        <div class="flex items-center gap-2">
+                            <input
+                                id="discount_percent"
+                                type="number"
+                                min="0"
+                                max="100"
+                                name="discount_percent"
+                                class="form-input w-11/12"
+                                value="{{ page.content.discount_percent }}"
+                            />
+                            <span class="text-gray-500 dark:text-gray-400 w-1/12">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="mt-2" for="discount_until">Discount Until</label>
+                        <input
+                          id="discount_until"
+                          type="date"
+                          name="discount_until"
+                          class="form-input"
+                          value="{{ page.content.discount_until }}"
+                        />
+                      </div>
+                </div>
+                <div>
+                    <label class="mt-2" for="image_best_deal" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Image Best Deal</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="image_best_deal"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="image_best_dealPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.image_best_deal_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="image_best_deal"
+                            type="file"
+                            name="image_best_deal"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 text-lg font-semibold dark:border-[#191e3a] text-center">
+                BEST SELLER
+            </div>
+            <!-- BEST SELLER -->
+            <div class="grid grid-cols-3 gap-4 px-4">
+                <div>
+                    <label class="mt-2" for="image_best_seller_first" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Image Best Seller First</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="image_best_seller_first"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="image_best_seller_firstPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.image_best_seller_first_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="image_best_seller_first"
+                            type="file"
+                            name="image_best_seller_first"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="mt-2" for="image_best_seller_second" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Image Best Seller Second</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="image_best_seller_second"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="image_best_seller_secondPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.image_best_seller_second_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="image_best_seller_second"
+                            type="file"
+                            name="image_best_seller_second"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="mt-2" for="image_best_seller_third" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Image Best Seller Third</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="image_best_seller_third"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="image_best_seller_thirdPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.image_best_seller_third_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="image_best_seller_third"
+                            type="file"
+                            name="image_best_seller_third"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 text-lg font-semibold dark:border-[#191e3a] text-center">
+                FEATURE
+            </div>
+            <!-- FEATURE -->
+            <div class="grid grid-cols-3 gap-4 px-4">
+                <div class="border-2 border-gray-300 border-dashed rounded-lg p-4">
+                    <div class="flex items-center justify-center text-base font-semibold dark:border-[#191e3a]">
+                        First Feature
+                    </div>
+                    <label class="mt-2" for="title_feature_first">Tiêu đề</label>
+                    <input
+                        id="title_feature_first"
+                        type="text"
+                        name="title_feature_first"
+                        class="form-input "
+                        value="{{ page.content.title_feature_first }}"
+                    />
+                    <label class="mt-2" for="description_feature_first">Mô tả</label>
+                    <input
+                        id="description_feature_first"
+                        type="text"
+                        name="description_feature_first"
+                        class="form-input "
+                        value="{{ page.content.description_feature_first }}"
+                    />
+                    <label class="mt-2" for="background_feature_first" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Background Feature First</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="background_feature_first"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="background_feature_firstPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.background_feature_first_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="background_feature_first"
+                            type="file"
+                            name="background_feature_first"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+                    </div>
+                    <label class="mt-2" for="logo_feature_first" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Logo Feature First</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="logo_feature_first"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="logo_feature_firstPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.logo_feature_first_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="logo_feature_first"
+                            type="file"
+                            name="logo_feature_first"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+                    </div>
+                </div>
+                <div class="border-2 border-gray-300 border-dashed rounded-lg p-4">
+                    <div class="flex items-center justify-center text-base font-semibold dark:border-[#191e3a]">
+                        Second Feature
+                    </div>
+                    <label class="mt-2" for="title_feature_second">Tiêu đề</label>
+                    <input
+                        id="title_feature_second"
+                        type="text"
+                        name="title_feature_second"
+                        class="form-input "
+                        value="{{ page.content.title_feature_second }}"
+                    />
+                    <label class="mt-2" for="description_feature_second">Mô tả</label>
+                    <input
+                        id="description_feature_second"
+                        type="text"
+                        name="description_feature_second"
+                        class="form-input "
+                        value="{{ page.content.description_feature_second }}"
+                    />
+                    <label class="mt-2" for="background_feature_second" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Background Feature Second</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="background_feature_second"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="background_feature_secondPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.background_feature_second_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="background_feature_second"
+                            type="file"
+                            name="background_feature_second"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+
+                    </div>
+                    <label class="mt-2" for="logo_feature_second" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Logo Feature Second</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="logo_feature_second"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="logo_feature_secondPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.logo_feature_second_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="logo_feature_second"
+                            type="file"
+                            name="logo_feature_second"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+                    </div>
+                </div>
+                <div class="border-2 border-gray-300 border-dashed rounded-lg p-4">
+                    <div class="flex items-center justify-center text-base font-semibold dark:border-[#191e3a]">
+                        Third Feature
+                    </div>
+                    <label class="mt-2" for="title_feature_third">Tiêu đề</label>
+                    <input
+                        id="title_feature_third"
+                        type="text"
+                        name="title_feature_third"
+                        class="form-input "
+                        value="{{ page.content.title_feature_third }}"
+                    />
+                    <label class="mt-2" for="description_feature_third">Mô tả</label>
+                    <input
+                        id="description_feature_third"
+                        type="text"
+                        name="description_feature_third"
+                        class="form-input "
+                        value="{{ page.content.description_feature_third }}"
+                    />
+                    <label class="mt-2" for="background_feature_third" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Background Feature Third</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="background_feature_third"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="background_feature_thirdPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.background_feature_third_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="background_feature_third"
+                            type="file"
+                            name="background_feature_third"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+                    </div>
+                    <label class="mt-2" for="logo_feature_third" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Logo Feature Third</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="logo_feature_third"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="logo_feature_thirdPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.logo_feature_third_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="logo_feature_third"
+                            type="file"
+                            name="logo_feature_third"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 text-lg font-semibold dark:border-[#191e3a] text-center">
+                NEW ARRIVAL
+            </div>
+            <!-- NEW ARRIVAL -->
+            <div class="grid grid-cols-3 gap-4 px-4">
+                <div>
+                    <label class="mt-2" for="image_new_arrival_first" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Image New Arrival First</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="image_new_arrival_first"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="image_new_arrival_firstPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.image_new_arrival_first_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="image_new_arrival_first"
+                            type="file"
+                            name="image_new_arrival_first"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="mt-2" for="image_new_arrival_second" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Image New Arrival Second</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="image_new_arrival_second"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="image_new_arrival_secondPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.image_new_arrival_second_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="image_new_arrival_second"
+                            type="file"
+                            name="image_new_arrival_second"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="mt-2" for="image_new_arrival_third" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Image New Arrival Third</label>
+                    <div class="flex items-center justify-center">
+                        <label
+                        for="image_new_arrival_third"
+                        class="flex flex-col items-center justify-center w-full h-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600 overflow-hidden"
+                        >
+                        <div
+                            class="flex flex-col items-center justify-center pt-5 pb-6 mb-6"
+                        >
+                            <svg
+                            class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 20 16"
+                            >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                            />
+                            </svg>
+                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload image</span></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">PNG, JPG, JPEG (Maximum 2MB)</p>
+                        </div>
+                        <img
+                            id="image_new_arrival_thirdPreview"
+                            class="hidden w-full object-contain"
+                            style="max-height: 200px;"
+                            src="{{ page.image_new_arrival_third_url|default_if_none:'' }}"
+                            alt="Image preview"
+                        />
+                        <input
+                            id="image_new_arrival_third"
+                            type="file"
+                            name="image_new_arrival_third"
+                            class="hidden"
+                            accept="image/*"
+                        />
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 text-lg font-semibold dark:border-[#191e3a] text-center">
+                SEO
+            </div>
+            <div class="p-4">
+              <div>
+                <label class="mt-2" for="meta_title">Meta Title</label>
+                <input
+                  id="meta_title"
+                  type="text"
+                  name="meta_title"
+                  class="form-input"
+                  value="{{ page.meta_title }}"
+                />
+              </div>
+
+              <div>
+                <label class="mt-2" for="meta_description"
+                  >Meta Description</label
+                >
+                <textarea
+                  id="meta_description"
+                  name="meta_description"
+                  class="form-textarea"
+                  rows="3"
+                >{{ page.meta_description }}</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-end mt-8">
+          <button type="submit" onclick="submitForm(event)" class="btn btn-primary">Chỉnh sửa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- banner -->
+{% if page.image_banner_left_url and page.image_banner_left_url != '' %}
+<script>
+  $("#image_banner_leftPreview")
+    .attr("src", "{{ page.image_banner_left_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+
+{% if page.image_banner_right_url and page.image_banner_right_url != '' %}
+<script>
+  $("#image_banner_rightPreview")
+    .attr("src", "{{ page.image_banner_right_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+<!-- best deal -->
+{% if page.image_best_deal_url and page.image_best_deal_url != '' %}
+<script>
+  $("#image_best_dealPreview")
+    .attr("src", "{{ page.image_best_deal_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+<!-- best seller -->
+{% if page.image_best_seller_first_url and page.image_best_seller_first_url != '' %}
+<script>
+  $("#image_best_seller_firstPreview")
+    .attr("src", "{{ page.image_best_seller_first_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+{% if page.image_best_seller_second_url and page.image_best_seller_second_url != '' %}
+<script>
+  $("#image_best_seller_secondPreview")
+    .attr("src", "{{ page.image_best_seller_second_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+{% if page.image_best_seller_third_url and page.image_best_seller_third_url != '' %}
+<script>
+  $("#image_best_seller_thirdPreview")
+    .attr("src", "{{ page.image_best_seller_third_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+<!-- background feature -->
+{% if page.background_feature_first_url and page.background_feature_first_url != '' %}
+<script>
+  $("#background_feature_firstPreview")
+    .attr("src", "{{ page.background_feature_first_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+{% if page.background_feature_second_url and page.background_feature_second_url != '' %}
+<script>
+  $("#background_feature_secondPreview")
+    .attr("src", "{{ page.background_feature_second_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+{% if page.background_feature_third_url and page.background_feature_third_url != '' %}
+<script>
+  $("#background_feature_thirdPreview")
+    .attr("src", "{{ page.background_feature_third_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+<!-- logo feature -->
+{% if page.logo_feature_first_url and page.logo_feature_first_url != '' %}
+<script>
+  $("#logo_feature_firstPreview")
+    .attr("src", "{{ page.logo_feature_first_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+{% if page.logo_feature_second_url and page.logo_feature_second_url != '' %}
+<script>
+  $("#logo_feature_secondPreview")
+    .attr("src", "{{ page.logo_feature_second_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+{% if page.logo_feature_third_url and page.logo_feature_third_url != '' %}
+<script>
+  $("#logo_feature_thirdPreview")
+    .attr("src", "{{ page.logo_feature_third_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+<!-- new arrival -->
+{% if page.image_new_arrival_first_url and page.image_new_arrival_first_url != '' %}
+<script>
+  $("#image_new_arrival_firstPreview")
+    .attr("src", "{{ page.image_new_arrival_first_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+{% if page.image_new_arrival_second_url and page.image_new_arrival_second_url != '' %}
+<script>
+  $("#image_new_arrival_secondPreview")
+    .attr("src", "{{ page.image_new_arrival_second_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+{% if page.image_new_arrival_third_url and page.image_new_arrival_third_url != '' %}
+<script>
+  $("#image_new_arrival_thirdPreview")
+    .attr("src", "{{ page.image_new_arrival_third_url }}")
+    .removeClass("hidden");
+</script>
+{% endif %}
+
+<script defer src="{% static 'cassets/js/sweetalert.min.js' %}"></script>
+<script>
+  function previewImage(input, previewId) {
+    if (input.files && input.files[0]) {
+      var reader = new FileReader();
+
+      reader.onload = function (e) {
+        $("#" + previewId)
+          .attr("src", e.target.result)
+          .removeClass("hidden");
+      };
+
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+  $(document).ready(function () {
+    // banner
+    $("#image_banner_left").change(function () {
+      previewImage(this, "image_banner_leftPreview");
+    });
+    $("#image_banner_right").change(function () {
+      previewImage(this, "image_banner_rightPreview");
+    });
+    // best deal
+    $("#image_best_deal").change(function () {
+      previewImage(this, "image_best_dealPreview");
+    });
+    // best seller
+    $("#image_best_seller_first").change(function () {
+      previewImage(this, "image_best_seller_firstPreview");
+    });
+    $("#image_best_seller_second").change(function () {
+      previewImage(this, "image_best_seller_secondPreview");
+    });
+    $("#image_best_seller_third").change(function () {
+      previewImage(this, "image_best_seller_thirdPreview");
+    });
+    // background feature
+    $("#background_feature_first").change(function () {
+      previewImage(this, "background_feature_firstPreview");
+    });
+    $("#background_feature_second").change(function () {
+      previewImage(this, "background_feature_secondPreview");
+    });
+    $("#background_feature_third").change(function () {
+      previewImage(this, "background_feature_thirdPreview");
+    });
+    // logo feature
+    $("#logo_feature_first").change(function () {
+      previewImage(this, "logo_feature_firstPreview");
+    });
+    $("#logo_feature_second").change(function () {
+      previewImage(this, "logo_feature_secondPreview");
+    });
+    $("#logo_feature_third").change(function () {
+      previewImage(this, "logo_feature_thirdPreview");
+    });
+    // new arrival
+    $("#image_new_arrival_first").change(function () {
+      previewImage(this, "image_new_arrival_firstPreview");
+    });
+    $("#image_new_arrival_second").change(function () {
+      previewImage(this, "image_new_arrival_secondPreview");
+    });
+    $("#image_new_arrival_third").change(function () {
+      previewImage(this, "image_new_arrival_thirdPreview");
+    });
+  });
+
+  function submitForm(event) {
+    const pageForm = document.getElementById('pageForm');
+    event.preventDefault();
+    const formData = new FormData(pageForm);
+    
+    fetch(pageForm.action, {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest',
+        'X-CSRFToken': '{{ csrf_token }}'
+      }
+    })
+    .then(response => response.json())
+    .then(data => {
+      showMessage(data.message, data.status);
+      if (data.status === 'success' && data.redirect) {
+        setTimeout(() => {
+          window.location.href = data.redirect;
+        }, 1000);
+      }
+    })
+    .catch(error => {
+      showMessage('An error occurred while processing your request.', 'error');
+    });
+  }
+  function showMessage(msg = '', type = 'success') {
+        const toast = window.Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000
+        });
+        toast.fire({
+            icon: type,
+            title: msg,
+            padding: '2em'
+        });
+    }
+</script>
+{% endblock %}
